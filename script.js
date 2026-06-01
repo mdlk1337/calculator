@@ -54,7 +54,7 @@ equally.addEventListener('click', () => {
                 if(secondValue !== 0) {
                     result = firstValue / secondValue;
                 } else {
-                    result = "Делить на 0 нельзя";
+                    result = "Делить на ноль нельзя";
                     symbol = null;
                     firstValue = null;
                 }
