@@ -7,62 +7,87 @@ const symArr = ['+', "-", "*", "/", "=", "C"];
 
 
 let symbol = null;
+
 let firstValue = null;
+let secondValue = null;
+let isResult = false;
 
 btns.forEach(btn => btn.addEventListener('click', appendToDisplay));
 
 function appendToDisplay(event) {
-
     let btn = event.currentTarget;
     let btnText = btn.textContent;
 
     if(['+', "-", "*", "/"].includes(btnText)) {
-        firstValue = parseFloat(display.value);
+
+        if(!firstValue) {
+            firstValue = parseFloat(display.value);
+        }else if(!isResult) {
+            secondValue = parseFloat(display.value);
+            isResult = false;
+        }
+
+        if(firstValue, secondValue) {
+            firstValue = arithmeticOperation(firstValue, symbol, secondValue)
+        }
+     
         symbol = btnText;
-        display.value = '';
+      
+        display.value = ""
+
         return
     }
 
-    if(!symArr.includes(btnText)){
-        display.value += btnText;
+    if(!symArr.includes(btnText)) {
+        display.value += btnText
     }
 }
 
 clearDisplay.addEventListener('click', () => {
     display.value = "";
     symbol = null;
-    firstValue = null;
+    firstValue = 0;
+    secondValue = 0;
+    isResult = false;
 })
+
 
 equally.addEventListener('click', () => {
-    if(firstValue !== null && symbol !== null) {
+    isResult = true;
+    secondValue = parseFloat(display.value)
+    console.log('secondValue: ', secondValue);
+    
+    firstValue = arithmeticOperation(firstValue, symbol, secondValue);
+    
+    display.value = firstValue
+    secondValue = null;
+})
 
-        const secondValue = parseFloat(display.value);
-        let result;
-
-        switch(symbol) {
+function arithmeticOperation(firstValue, symbol, secondValue) {
+    
+     switch(symbol) {
             case "+":
-                result = firstValue + secondValue;
+                return firstValue + secondValue;
                 break;
             case "-":
-                result = firstValue - secondValue;
+                return firstValue - secondValue;
                 break;
             case "*":
-                result = firstValue * secondValue;
+                return firstValue * secondValue;
                 break;
-            case '/':
-                if(secondValue !== 0) {
-                    result = firstValue / secondValue;
+            case "/":
+                if(secondValue !== 0 ) {
+                    return firstValue / secondValue;
                 } else {
-                    result = "Делить на ноль нельзя";
-                    symbol = null;
-                    firstValue = null;
-                }
-                break;
+                    return "Ошибка";
+                } break;
         }
+
+        symbol = null
         
-        display.value = result;
-        
-    }
-})
+}
+
+
+
+
 
